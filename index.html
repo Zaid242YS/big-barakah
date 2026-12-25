@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Blessed Ramadan: Countdown and Deeds Done app</title>
+<meta name="description" content="Count down the days to Ramadan and complete three good deeds a day. For computer, tablet and phone. $2.99, paid once.">
+<meta name="theme-color" content="#064650">
+<link rel="icon" href="assets/icon.png">
+<link rel="stylesheet" href="assets/style.css">
+<style>
+.hero{display:grid;gap:26px;align-items:center;padding-block:22px 44px}
+.hero p{font-size:clamp(20px,2vw,23px);margin-top:16px}
+.hero .small{font-size:17px}
+.hero .pic{width:min(70vw,360px);margin:auto}
+.hero .price{font:600 clamp(40px,5vw,54px)/1 var(--kufi);color:var(--saffron);margin-top:24px}
+.price small{font-size:20px;color:var(--cream);margin-left:8px}
+.pay{display:flex;flex-wrap:wrap;gap:14px;margin-top:20px}
+.pay .btn{flex:1 1 200px;max-width:290px}
+.band{padding-block:clamp(40px,6vw,76px)}
+.cream{background:var(--cream);color:var(--ink)}
+.see{display:grid;gap:36px;align-items:center}
+.phone{width:min(66vw,290px);height:auto;margin:auto;border:9px solid var(--ink);border-radius:36px;overflow:hidden}
+.see dl{margin:22px 0 0;display:grid;gap:20px}
+dt{font:600 22px/1.2 var(--kufi)}dd{margin:4px 0 0;max-width:56ch}
+.terms{display:grid;gap:34px}
+.terms p{margin-top:10px}
+@media(min-width:800px){
+ .hero{grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:50px}
+ .see{grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:60px}
+ .terms{grid-template-columns:repeat(3,minmax(0,1fr));gap:44px}
+}
+</style>
+</head>
+<body>
+<div class="bunting"></div>
+<main>
+  <section class="wrap hero">
+    <div>
+      <h1>Count the days to Ramadan. Make each one count.</h1>
+      <p>A bright lantern shows how many days remain. Below it, three good deeds wait for you every day: one of worship, one with the Qur’an, one of kindness.</p>
+      <p class="price">$2.99<small>One payment. No subscription.</small></p>
+      <div class="pay">
+        <a class="btn" data-pay="stripeLink">Pay by card</a>
+        <a class="btn alt" data-pay="paypalLink">Pay with PayPal</a>
+      </div>
+      <p class="small" id="after">After payment you will go straight to your app, and we will email you the link as well.<span data-mail=" Questions? Write to "></span></p>
+    </div>
+    <div class="pic" id="lantern"></div>
+  </section>
+
+  <section class="cream band"><div class="wrap see">
+    <img class="phone" src="assets/app-phone.jpg" width="390" height="844" alt="The app on a phone, with the countdown lantern above the three deeds for the day">
+    <div>
+      <h2>What you receive</h2>
+      <dl>
+        <div><dt>A day counter</dt><dd>It counts down to Ramadan, then to Eid al-Fitr. You can move the start by a day to follow the moon sighting where you live.</dd></div>
+        <div><dt>Three deeds every day</dt><dd>They begin the day you buy, to help you prepare, and continue through every day of Ramadan. Touch a lantern to light it when a deed is done.</dd></div>
+        <div><dt>A record of your month</dt><dd>Each day of Ramadan has its own arch, which fills with color as you complete your deeds.</dd></div>
+        <div><dt>Computer, tablet and phone</dt><dd>It opens in your web browser. Add it to your home screen to use it like any other app, even without internet. Each device keeps its own record.</dd></div>
+      </dl>
+    </div>
+  </div></section>
+
+  <section class="wrap band terms">
+    <div><h2>Refunds</h2><p>If the app does not work for you, write to us<span data-mail=" at "></span> within 7 days of purchase and we will refund your payment in full. Your purchase is for one user.</p></div>
+    <div><h2>Your privacy</h2><p>The deeds you check off stay on your own device. They are never sent to us. Stripe or PayPal handles your payment, and we do not see your card number.</p></div>
+    <div><h2>The dates</h2><p>Ramadan 2027 is expected to begin on Monday, February 8. The sighting of the moon decides the exact day, and it may differ by country.</p></div>
+  </section>
+</main>
+<div class="skyline"></div>
+<footer><div class="wrap">
+  <p>Sold by The Balanced Middle Path Academy, LLC<span data-mail=". Support: "></span></p>
+</div></footer>
+<script src="config.js"></script>
+<script src="assets/ramadan.js"></script>
+<script src="assets/shop.js"></script>
+<script>
+{
+  const R = Ramadan, now = R.today();
+  document.getElementById("lantern").innerHTML = R.lantern({ ...R.count(now, R.season(now)), hang: -40 });
+}
+</script>
+</body>
+</html>
